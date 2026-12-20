@@ -26,6 +26,11 @@ final class USBScreenCapture {
     private let session = AVCaptureSession()
     /// Plays the phone's sound (part of the same USB source) on the Mac's output.
     private let audioOut = AVCaptureAudioPreviewOutput()
+    /// Measures the phone's sound so the log can say whether real sound arrives.
+    private let meterOut = AVCaptureAudioDataOutput()
+    private let meter = SoundMeter()
+    /// One movie recorder, attached for the whole session (adding one per recording failed the second time).
+    private let movieOut = AVCaptureMovieFileOutput()
 
     /// Phone sound on the Mac: 1 on, 0 muted. Takes effect at once.
     var volume: Float {
@@ -73,6 +78,15 @@ final class USBScreenCapture {
         default: throw Failure.noPermission
         }
 
+        // The phone's sound arrives like a microphone: without this permission macOS
+        // delivers silence instead of failing.
+        var mic = AVCaptureDevice.authorizationStatus(for: .audio)
+        if mic == .notDetermined {
+            mic = await AVCaptureDevice.requestAccess(for: .audio) ? .authorized : .denied
+        }
+        AppLog.write("usb-video", "microphone permission: \(mic == .authorized ? "allowed" : "not allowed (the phone's sound will be silent)")")
+        meter.reset()
+
         Self.enableScreenDevices()
         let deadline = Date().addingTimeInterval(seconds)
         var device: AVCaptureDevice?
@@ -89,9 +103,11 @@ final class USBScreenCapture {
             let input = try AVCaptureDeviceInput(device: device)
             guard session.canAddInput(input) else { throw Failure.cannotStart("input refused") }
             session.addInput(input)
-            if !session.outputs.contains(audioOut), session.canAddOutput(audioOut) {
-                session.addOutput(audioOut)
+            for output in [audioOut, meterOut, movieOut] as [AVCaptureOutput]
+                where !session.outputs.contains(output) && session.canAddOutput(output) {
+                session.addOutput(output)
             }
+            meterOut.setSampleBufferDelegate(meter, queue: meter.queue)
         } catch let failure as Failure {
             session.commitConfiguration(); throw failure
         } catch {
@@ -124,7 +140,6 @@ final class USBScreenCapture {
 
     // MARK: Recording (picture and the phone's sound, as QuickTime records it)
 
-    private var movieOutput: AVCaptureMovieFileOutput?
     private var recordingDelegate: RecordingDelegate?
 
     var isRunning: Bool { session.isRunning }
@@ -132,34 +147,20 @@ final class USBScreenCapture {
     /// Starts writing the video (and the phone's audio) to `url`.
     func startRecording(to url: URL, done: @escaping @MainActor (URL?, String?) -> Void) throws {
         guard session.isRunning else { throw Failure.cannotStart("the USB video isn't running") }
-        let output = AVCaptureMovieFileOutput()
-        session.beginConfiguration()
-        guard session.canAddOutput(output) else {
-            session.commitConfiguration()
-            throw Failure.cannotStart("the capture session can't record")
-        }
-        session.addOutput(output)
-        session.commitConfiguration()
+        guard !movieOut.isRecording else { throw Failure.cannotStart("already recording") }
         let delegate = RecordingDelegate { [weak self] url, problem in
             MainActor.assumeIsolated {
-                if let self, let output = self.movieOutput {
-                    self.session.beginConfiguration()
-                    self.session.removeOutput(output)
-                    self.session.commitConfiguration()
-                    self.movieOutput = nil
-                    self.recordingDelegate = nil
-                }
+                self?.recordingDelegate = nil
                 done(url, problem)
             }
         }
-        movieOutput = output
         recordingDelegate = delegate
-        output.startRecording(to: url, recordingDelegate: delegate)
+        movieOut.startRecording(to: url, recordingDelegate: delegate)
     }
 
     /// Finishes the file; the `done` given to `startRecording` is called when it is written.
     func stopRecording() {
-        movieOutput?.stopRecording()
+        if movieOut.isRecording { movieOut.stopRecording() }
     }
 
     func stop() {
@@ -182,5 +183,48 @@ private final class RecordingDelegate: NSObject, AVCaptureFileOutputRecordingDel
         let ok = error == nil
             || ((error as NSError?)?.userInfo[AVErrorRecordingSuccessfullyFinishedKey] as? Bool ?? false)
         DispatchQueue.main.async { self.done(ok ? url : nil, ok ? nil : error?.localizedDescription) }
+    }
+}
+
+/// Logs, once per USB video run, the first sound buffer and the first one that isn't silent.
+private final class SoundMeter: NSObject, AVCaptureAudioDataOutputSampleBufferDelegate, @unchecked Sendable {
+    let queue = DispatchQueue(label: "PhoneDeck.sound-meter")
+    private var sawBuffer = false
+    private var sawSound = false
+    private var silentBuffers = 0
+
+    func reset() { queue.async { self.sawBuffer = false; self.sawSound = false; self.silentBuffers = 0 } }
+
+    func captureOutput(_ output: AVCaptureOutput, didOutput sample: CMSampleBuffer, from connection: AVCaptureConnection) {
+        guard !sawSound, let format = sample.formatDescription,
+              let asbd = CMAudioFormatDescriptionGetStreamBasicDescription(format)?.pointee else { return }
+        if !sawBuffer {
+            sawBuffer = true
+            AppLog.write("usb-video", "sound buffers arriving: \(Int(asbd.mSampleRate)) Hz, \(asbd.mChannelsPerFrame) ch, "
+                         + "\(asbd.mBitsPerChannel)-bit \(asbd.mFormatFlags & kAudioFormatFlagIsFloat != 0 ? "float" : "int")")
+        }
+        var peak: Float = 0
+        try? sample.withAudioBufferList { list, _ in
+            for buffer in list {
+                guard let data = buffer.mData else { continue }
+                if asbd.mFormatFlags & kAudioFormatFlagIsFloat != 0 {
+                    let p = data.assumingMemoryBound(to: Float.self)
+                    for i in 0..<Int(buffer.mDataByteSize) / 4 { peak = max(peak, abs(p[i])) }
+                } else if asbd.mBitsPerChannel == 16 {
+                    let p = data.assumingMemoryBound(to: Int16.self)
+                    for i in 0..<Int(buffer.mDataByteSize) / 2 { peak = max(peak, abs(Float(p[i])) / 32768) }
+                } else if asbd.mBitsPerChannel == 32 {
+                    let p = data.assumingMemoryBound(to: Int32.self)
+                    for i in 0..<Int(buffer.mDataByteSize) / 4 { peak = max(peak, abs(Float(p[i])) / 2_147_483_648) }
+                }
+            }
+        }
+        if peak > 0.001 {
+            sawSound = true
+            AppLog.write("usb-video", String(format: "first sound from the phone (peak %.3f) after %d silent buffers", peak, silentBuffers))
+        } else {
+            silentBuffers += 1
+            if silentBuffers == 2000 { AppLog.write("usb-video", "2000 sound buffers so far, all silent") }
+        }
     }
 }

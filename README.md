@@ -7,7 +7,7 @@ A personal Vysor-style app for the Mac: see and control your Android phones and 
 | | Android | iPhone |
 |---|---|---|
 | Live screen, tap, swipe, type | ✅ USB and Wi-Fi | ✅ USB and Wi-Fi |
-| Sound on the Mac | ✅ Android 11+ | ✅ over USB |
+| Sound on the Mac | ✅ Android 11+ | ❌ not working yet (the cable delivers silence) |
 | Copy and paste between Mac and phone | ✅ | ✅ Mac → phone |
 | Record the screen to a movie | ✅ | ✅ |
 | Emulators / Simulators | ✅ | ✅ |
@@ -186,7 +186,7 @@ You do this once, then every 7 days PhoneDeck re-signs by itself, because that's
 
 6. **First start:** in PhoneDeck, click **View** on the iPhone. The first time, it builds and installs WebDriverAgent, which takes a few minutes. macOS may ask for your login password to use the signing key; click **Always Allow**.
 7. **Trust your developer profile on the iPhone:** the first start fails with an "untrusted developer" message. On the iPhone go to Settings → General → **VPN & Device Management** → your Apple ID → **Trust**. Then click **Try Again** in PhoneDeck.
-8. **Allow the camera and microphone** when macOS asks. The iPhone's screen and sound reach the Mac over USB as a video source, like a camera.
+8. **Allow the camera and microphone** when macOS asks. The iPhone's screen reaches the Mac over USB as a video source, like a camera. Its sound is meant to come the same way, but that doesn't work yet: the Mac receives silence, and the phone keeps playing on its own speaker.
 
 Now the screen appears, and you can click and type on it.
 
