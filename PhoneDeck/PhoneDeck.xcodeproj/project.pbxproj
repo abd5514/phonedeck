@@ -1,0 +1,504 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		16389DD881C5B312AB3F417D /* LocalAPIServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9101617693C25D838767E7B /* LocalAPIServer.swift */; };
+		256DF255452A4B0F02FFFC1E /* AndroidWindowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3050DBEB10CABEF5168F51D1 /* AndroidWindowView.swift */; };
+		26CABEF5FA9A4A4502BD9CDA /* VideoFileRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF92DE65CD41779BECDDAB44 /* VideoFileRecorder.swift */; };
+		2BADE82F5B1BFC5D2F14F1C5 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C23F189ABE08068CC593988 /* Theme.swift */; };
+		39100345A348369C8374A8BD /* ClickRing.swift in Sources */ = {isa = PBXBuildFile; fileRef = C941FF0C54FAB727FEAD8D50 /* ClickRing.swift */; };
+		475888D5162092CB8FB3B686 /* Shell.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA97C458627F539A07A6578A /* Shell.swift */; };
+		50A08A929C8F32A01C4A5E8A /* ShortcutKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FCF8AB61CE32A396BC07373 /* ShortcutKey.swift */; };
+		5145FC3A6979D2F75C58C920 /* USBScreenCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0059A49F0B23E77A0D055E21 /* USBScreenCapture.swift */; };
+		52BA48F92C5655B12A251F12 /* WindowHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = F884DFE48E9008D7FF74CC22 /* WindowHelpers.swift */; };
+		5C8A580ECDD4AB3C1AFFA275 /* DeviceListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3663A14844660E877D243FE2 /* DeviceListView.swift */; };
+		609530C4BED6E332EBD12034 /* MJPEGStream.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58B26E0E06BF91D422578338 /* MJPEGStream.swift */; };
+		7423E42A1AAE02A627DF6FCE /* PhoneDeckApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F64D465016386260C81ED55 /* PhoneDeckApp.swift */; };
+		7460B6C1176B97C45768522E /* WDAConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9230601E313BCA43C5AD3FBE /* WDAConfig.swift */; };
+		754EC5D89D9673549290981C /* H264Decoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 560863560E8394154EE5C5BF /* H264Decoder.swift */; };
+		7F6DFDB71DCA41F02C29DDFB /* IOSWindowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751A570D968E565CE2D5456E /* IOSWindowView.swift */; };
+		9393BD84DE7D8825E400F55A /* IOSSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EA0F47964D54C4FE17A1E4B /* IOSSession.swift */; };
+		A83A93506D25A6CCD39E6446 /* ScrcpySession.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC33F3459FE77E5BBEA6A736 /* ScrcpySession.swift */; };
+		A83D581A920C94EF3DF77F70 /* AppLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F7A0DB2DD83917CEC7D8310 /* AppLog.swift */; };
+		C1B815AB5C6FCB94A9036240 /* DeviceManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78841F9B46978E696D71DD8E /* DeviceManager.swift */; };
+		CF91E7F14F3B55DA72DA614E /* ControlMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751079181D4DB06D8C3A3083 /* ControlMessage.swift */; };
+		D1FBC119B1333FA5209548ED /* WDARunner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5386654076B6AD22579D4511 /* WDARunner.swift */; };
+		D372A9C9FD720AE78419C4E2 /* ScriptAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3D794E7BBEF0A1DD2F7CFDB /* ScriptAccess.swift */; };
+		D857759516ED12A8828D18AD /* TCPConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = E109A202BE9855EFDE23767B /* TCPConnection.swift */; };
+		DBEF2A3F2AD557E061E36CE9 /* AndroidScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46C8351D421D13EF63B286EC /* AndroidScreenView.swift */; };
+		E45590DEDF56D4739034D20D /* WDAClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9077A88060D45CF2D65A553 /* WDAClient.swift */; };
+		E4A2AA8072E35AA63AF9570C /* scrcpy-server-v5.1 in Resources */ = {isa = PBXBuildFile; fileRef = AD196B29265E1E8ED5E356AE /* scrcpy-server-v5.1 */; };
+		ECE84F2BAF9564FCC4972A1D /* DeviceAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 672D4A1B8CC060B9F67B4763 /* DeviceAPI.swift */; };
+		F0749ADDB11F80486816EBBD /* AudioPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7693EA9C56AF07F90BB82F7F /* AudioPlayer.swift */; };
+		FABC61BE0472CE0181D9BDE4 /* IOSScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2076899C430A517DE9E5AAE4 /* IOSScreenView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0059A49F0B23E77A0D055E21 /* USBScreenCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = USBScreenCapture.swift; sourceTree = "<group>"; };
+		1C23F189ABE08068CC593988 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		2076899C430A517DE9E5AAE4 /* IOSScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IOSScreenView.swift; sourceTree = "<group>"; };
+		2FCF8AB61CE32A396BC07373 /* ShortcutKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortcutKey.swift; sourceTree = "<group>"; };
+		3050DBEB10CABEF5168F51D1 /* AndroidWindowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AndroidWindowView.swift; sourceTree = "<group>"; };
+		3663A14844660E877D243FE2 /* DeviceListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceListView.swift; sourceTree = "<group>"; };
+		3F7A0DB2DD83917CEC7D8310 /* AppLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLog.swift; sourceTree = "<group>"; };
+		46C8351D421D13EF63B286EC /* AndroidScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AndroidScreenView.swift; sourceTree = "<group>"; };
+		4EA0F47964D54C4FE17A1E4B /* IOSSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IOSSession.swift; sourceTree = "<group>"; };
+		5386654076B6AD22579D4511 /* WDARunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WDARunner.swift; sourceTree = "<group>"; };
+		560863560E8394154EE5C5BF /* H264Decoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = H264Decoder.swift; sourceTree = "<group>"; };
+		58B26E0E06BF91D422578338 /* MJPEGStream.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MJPEGStream.swift; sourceTree = "<group>"; };
+		672D4A1B8CC060B9F67B4763 /* DeviceAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceAPI.swift; sourceTree = "<group>"; };
+		67B1CA62D663FA1D45AD1EF2 /* PhoneDeck.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PhoneDeck.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		751079181D4DB06D8C3A3083 /* ControlMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlMessage.swift; sourceTree = "<group>"; };
+		751A570D968E565CE2D5456E /* IOSWindowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IOSWindowView.swift; sourceTree = "<group>"; };
+		7693EA9C56AF07F90BB82F7F /* AudioPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPlayer.swift; sourceTree = "<group>"; };
+		78841F9B46978E696D71DD8E /* DeviceManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceManager.swift; sourceTree = "<group>"; };
+		9230601E313BCA43C5AD3FBE /* WDAConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WDAConfig.swift; sourceTree = "<group>"; };
+		9F64D465016386260C81ED55 /* PhoneDeckApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneDeckApp.swift; sourceTree = "<group>"; };
+		AC33F3459FE77E5BBEA6A736 /* ScrcpySession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScrcpySession.swift; sourceTree = "<group>"; };
+		AD196B29265E1E8ED5E356AE /* scrcpy-server-v5.1 */ = {isa = PBXFileReference; lastKnownFileType = text.man; path = "scrcpy-server-v5.1"; sourceTree = "<group>"; };
+		B9101617693C25D838767E7B /* LocalAPIServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalAPIServer.swift; sourceTree = "<group>"; };
+		C941FF0C54FAB727FEAD8D50 /* ClickRing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClickRing.swift; sourceTree = "<group>"; };
+		CA97C458627F539A07A6578A /* Shell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shell.swift; sourceTree = "<group>"; };
+		D3D794E7BBEF0A1DD2F7CFDB /* ScriptAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScriptAccess.swift; sourceTree = "<group>"; };
+		E109A202BE9855EFDE23767B /* TCPConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TCPConnection.swift; sourceTree = "<group>"; };
+		E9077A88060D45CF2D65A553 /* WDAClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WDAClient.swift; sourceTree = "<group>"; };
+		F884DFE48E9008D7FF74CC22 /* WindowHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowHelpers.swift; sourceTree = "<group>"; };
+		FF92DE65CD41779BECDDAB44 /* VideoFileRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoFileRecorder.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		11C9067B1FD1521DA2FFF0BE /* API */ = {
+			isa = PBXGroup;
+			children = (
+				672D4A1B8CC060B9F67B4763 /* DeviceAPI.swift */,
+				B9101617693C25D838767E7B /* LocalAPIServer.swift */,
+				D3D794E7BBEF0A1DD2F7CFDB /* ScriptAccess.swift */,
+			);
+			path = API;
+			sourceTree = "<group>";
+		};
+		288E37510578DC15291E4633 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				46C8351D421D13EF63B286EC /* AndroidScreenView.swift */,
+				3050DBEB10CABEF5168F51D1 /* AndroidWindowView.swift */,
+				C941FF0C54FAB727FEAD8D50 /* ClickRing.swift */,
+				3663A14844660E877D243FE2 /* DeviceListView.swift */,
+				2076899C430A517DE9E5AAE4 /* IOSScreenView.swift */,
+				751A570D968E565CE2D5456E /* IOSWindowView.swift */,
+				2FCF8AB61CE32A396BC07373 /* ShortcutKey.swift */,
+				1C23F189ABE08068CC593988 /* Theme.swift */,
+				F884DFE48E9008D7FF74CC22 /* WindowHelpers.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		2E0B41CE42820DA479EB7FD3 = {
+			isa = PBXGroup;
+			children = (
+				49B1E28D1DD650A3BFC4475F /* phone-control */,
+				838520A2D29FB8E983F3EB3F /* Sources */,
+				FF4CC8B455353ADA3E8F74D6 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		49B1E28D1DD650A3BFC4475F /* phone-control */ = {
+			isa = PBXGroup;
+			children = (
+				BAD1A763285EE8BBF98F9313 /* vendor */,
+			);
+			name = "phone-control";
+			path = ..;
+			sourceTree = "<group>";
+		};
+		647FB27F3686A79667B27235 /* scrcpy */ = {
+			isa = PBXGroup;
+			children = (
+				AD196B29265E1E8ED5E356AE /* scrcpy-server-v5.1 */,
+			);
+			path = scrcpy;
+			sourceTree = "<group>";
+		};
+		68CCB1B306C4CB208A839D9E /* Android */ = {
+			isa = PBXGroup;
+			children = (
+				7693EA9C56AF07F90BB82F7F /* AudioPlayer.swift */,
+				751079181D4DB06D8C3A3083 /* ControlMessage.swift */,
+				560863560E8394154EE5C5BF /* H264Decoder.swift */,
+				AC33F3459FE77E5BBEA6A736 /* ScrcpySession.swift */,
+			);
+			path = Android;
+			sourceTree = "<group>";
+		};
+		6E84F6AACD99D9F7B45148B7 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				4EA0F47964D54C4FE17A1E4B /* IOSSession.swift */,
+				58B26E0E06BF91D422578338 /* MJPEGStream.swift */,
+				0059A49F0B23E77A0D055E21 /* USBScreenCapture.swift */,
+				E9077A88060D45CF2D65A553 /* WDAClient.swift */,
+				9230601E313BCA43C5AD3FBE /* WDAConfig.swift */,
+				5386654076B6AD22579D4511 /* WDARunner.swift */,
+			);
+			path = iOS;
+			sourceTree = "<group>";
+		};
+		838520A2D29FB8E983F3EB3F /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				68CCB1B306C4CB208A839D9E /* Android */,
+				11C9067B1FD1521DA2FFF0BE /* API */,
+				868537CBAC34C44A97444514 /* App */,
+				F69061A1D440388AFC6B14E8 /* Core */,
+				6E84F6AACD99D9F7B45148B7 /* iOS */,
+				288E37510578DC15291E4633 /* UI */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		868537CBAC34C44A97444514 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				9F64D465016386260C81ED55 /* PhoneDeckApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		BAD1A763285EE8BBF98F9313 /* vendor */ = {
+			isa = PBXGroup;
+			children = (
+				647FB27F3686A79667B27235 /* scrcpy */,
+			);
+			path = vendor;
+			sourceTree = "<group>";
+		};
+		F69061A1D440388AFC6B14E8 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				3F7A0DB2DD83917CEC7D8310 /* AppLog.swift */,
+				78841F9B46978E696D71DD8E /* DeviceManager.swift */,
+				CA97C458627F539A07A6578A /* Shell.swift */,
+				E109A202BE9855EFDE23767B /* TCPConnection.swift */,
+				FF92DE65CD41779BECDDAB44 /* VideoFileRecorder.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		FF4CC8B455353ADA3E8F74D6 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				67B1CA62D663FA1D45AD1EF2 /* PhoneDeck.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		06035E88F0A5C5CF71D0E230 /* PhoneDeck */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 03E115265EC8A959B1D69684 /* Build configuration list for PBXNativeTarget "PhoneDeck" */;
+			buildPhases = (
+				F10D8F17544250B625276A94 /* Sources */,
+				365515A1F27E261149B2601F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PhoneDeck;
+			packageProductDependencies = (
+			);
+			productName = PhoneDeck;
+			productReference = 67B1CA62D663FA1D45AD1EF2 /* PhoneDeck.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B4E83012A8BD7ED653926D18 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					06035E88F0A5C5CF71D0E230 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = BA613F2F4FF453BA395126E2 /* Build configuration list for PBXProject "PhoneDeck" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 2E0B41CE42820DA479EB7FD3;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = FF4CC8B455353ADA3E8F74D6 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				06035E88F0A5C5CF71D0E230 /* PhoneDeck */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		365515A1F27E261149B2601F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E4A2AA8072E35AA63AF9570C /* scrcpy-server-v5.1 in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F10D8F17544250B625276A94 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DBEF2A3F2AD557E061E36CE9 /* AndroidScreenView.swift in Sources */,
+				256DF255452A4B0F02FFFC1E /* AndroidWindowView.swift in Sources */,
+				A83D581A920C94EF3DF77F70 /* AppLog.swift in Sources */,
+				F0749ADDB11F80486816EBBD /* AudioPlayer.swift in Sources */,
+				39100345A348369C8374A8BD /* ClickRing.swift in Sources */,
+				CF91E7F14F3B55DA72DA614E /* ControlMessage.swift in Sources */,
+				ECE84F2BAF9564FCC4972A1D /* DeviceAPI.swift in Sources */,
+				5C8A580ECDD4AB3C1AFFA275 /* DeviceListView.swift in Sources */,
+				C1B815AB5C6FCB94A9036240 /* DeviceManager.swift in Sources */,
+				754EC5D89D9673549290981C /* H264Decoder.swift in Sources */,
+				FABC61BE0472CE0181D9BDE4 /* IOSScreenView.swift in Sources */,
+				9393BD84DE7D8825E400F55A /* IOSSession.swift in Sources */,
+				7F6DFDB71DCA41F02C29DDFB /* IOSWindowView.swift in Sources */,
+				16389DD881C5B312AB3F417D /* LocalAPIServer.swift in Sources */,
+				609530C4BED6E332EBD12034 /* MJPEGStream.swift in Sources */,
+				7423E42A1AAE02A627DF6FCE /* PhoneDeckApp.swift in Sources */,
+				A83A93506D25A6CCD39E6446 /* ScrcpySession.swift in Sources */,
+				D372A9C9FD720AE78419C4E2 /* ScriptAccess.swift in Sources */,
+				475888D5162092CB8FB3B686 /* Shell.swift in Sources */,
+				50A08A929C8F32A01C4A5E8A /* ShortcutKey.swift in Sources */,
+				D857759516ED12A8828D18AD /* TCPConnection.swift in Sources */,
+				2BADE82F5B1BFC5D2F14F1C5 /* Theme.swift in Sources */,
+				5145FC3A6979D2F75C58C920 /* USBScreenCapture.swift in Sources */,
+				26CABEF5FA9A4A4502BD9CDA /* VideoFileRecorder.swift in Sources */,
+				E45590DEDF56D4739034D20D /* WDAClient.swift in Sources */,
+				7460B6C1176B97C45768522E /* WDAConfig.swift in Sources */,
+				D1FBC119B1333FA5209548ED /* WDARunner.swift in Sources */,
+				52BA48F92C5655B12A251F12 /* WindowHelpers.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0CE807BBEB0F34918BFBDECE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = PhoneDeck;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
+				INFOPLIST_KEY_NSCameraUsageDescription = "PhoneDeck shows your iPhone's screen, which arrives over USB as a video source.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "The iPhone's USB video source also carries its sound.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.abd5514.PhoneDeck;
+				PRODUCT_NAME = PhoneDeck;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		5E05C7F241145A6776E8CD15 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = PhoneDeck;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
+				INFOPLIST_KEY_NSCameraUsageDescription = "PhoneDeck shows your iPhone's screen, which arrives over USB as a video source.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "The iPhone's USB video source also carries its sound.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.abd5514.PhoneDeck;
+				PRODUCT_NAME = PhoneDeck;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		77EAA8DACE85CAC4B3994768 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		998057081A86B347B84477C9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		03E115265EC8A959B1D69684 /* Build configuration list for PBXNativeTarget "PhoneDeck" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0CE807BBEB0F34918BFBDECE /* Debug */,
+				5E05C7F241145A6776E8CD15 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		BA613F2F4FF453BA395126E2 /* Build configuration list for PBXProject "PhoneDeck" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				77EAA8DACE85CAC4B3994768 /* Debug */,
+				998057081A86B347B84477C9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = B4E83012A8BD7ED653926D18 /* Project object */;
+}

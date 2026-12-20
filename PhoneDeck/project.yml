@@ -1,0 +1,34 @@
+name: PhoneDeck
+options:
+  bundleIdPrefix: com.abd5514
+  deploymentTarget:
+    macOS: "15.0"
+  createIntermediateGroups: true
+targets:
+  PhoneDeck:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources
+      - path: ../vendor/scrcpy/scrcpy-server-v5.1
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_NAME: PhoneDeck
+        PRODUCT_BUNDLE_IDENTIFIER: com.abd5514.PhoneDeck
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: PhoneDeck
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.developer-tools
+        # The iPhone's screen arrives over USB as a video source (like a camera).
+        INFOPLIST_KEY_NSCameraUsageDescription: "PhoneDeck shows your iPhone's screen, which arrives over USB as a video source."
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: "The iPhone's USB video source also carries its sound."
+        # Personal tool: runs adb / xcodebuild / ios as child processes, so no sandbox.
+        ENABLE_APP_SANDBOX: NO
+        ENABLE_HARDENED_RUNTIME: NO
+        # Ad-hoc signing: runs on this Mac without any Apple account.
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "-"
+        DEVELOPMENT_TEAM: ""

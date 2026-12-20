@@ -1,0 +1,17 @@
+# Build output
+build/
+PhoneDeck/build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+
+# Your own signing settings (team ID, bundle ID): copy local-config.example.json
+local-config.json
+
+# WebDriverAgent is cloned separately (see PLAN.md, Phase 0)
+vendor/WebDriverAgent/
+
+# Python and macOS clutter
+__pycache__/
+*.pyc
+.DS_Store

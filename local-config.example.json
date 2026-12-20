@@ -1,0 +1,4 @@
+{
+  "wdaTeamID": "YOUR_TEAM_ID (Xcode → Settings → Accounts → your Personal Team)",
+  "wdaBundleID": "com.yourname.WebDriverAgentRunner"
+}
