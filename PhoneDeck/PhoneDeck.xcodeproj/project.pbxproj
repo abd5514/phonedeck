@@ -21,6 +21,7 @@
 		7423E42A1AAE02A627DF6FCE /* PhoneDeckApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F64D465016386260C81ED55 /* PhoneDeckApp.swift */; };
 		7460B6C1176B97C45768522E /* WDAConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9230601E313BCA43C5AD3FBE /* WDAConfig.swift */; };
 		754EC5D89D9673549290981C /* H264Decoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 560863560E8394154EE5C5BF /* H264Decoder.swift */; };
+		7D9754EC205CF0BB0CBFD2B7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3212C24982B79D05C268B44A /* Assets.xcassets */; };
 		7F6DFDB71DCA41F02C29DDFB /* IOSWindowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751A570D968E565CE2D5456E /* IOSWindowView.swift */; };
 		9393BD84DE7D8825E400F55A /* IOSSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EA0F47964D54C4FE17A1E4B /* IOSSession.swift */; };
 		A83A93506D25A6CCD39E6446 /* ScrcpySession.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC33F3459FE77E5BBEA6A736 /* ScrcpySession.swift */; };
@@ -44,6 +45,7 @@
 		2076899C430A517DE9E5AAE4 /* IOSScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IOSScreenView.swift; sourceTree = "<group>"; };
 		2FCF8AB61CE32A396BC07373 /* ShortcutKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortcutKey.swift; sourceTree = "<group>"; };
 		3050DBEB10CABEF5168F51D1 /* AndroidWindowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AndroidWindowView.swift; sourceTree = "<group>"; };
+		3212C24982B79D05C268B44A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		3663A14844660E877D243FE2 /* DeviceListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceListView.swift; sourceTree = "<group>"; };
 		3F7A0DB2DD83917CEC7D8310 /* AppLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLog.swift; sourceTree = "<group>"; };
 		46C8351D421D13EF63B286EC /* AndroidScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AndroidScreenView.swift; sourceTree = "<group>"; };
@@ -151,6 +153,7 @@
 		838520A2D29FB8E983F3EB3F /* Sources */ = {
 			isa = PBXGroup;
 			children = (
+				3212C24982B79D05C268B44A /* Assets.xcassets */,
 				68CCB1B306C4CB208A839D9E /* Android */,
 				11C9067B1FD1521DA2FFF0BE /* API */,
 				868537CBAC34C44A97444514 /* App */,
@@ -257,6 +260,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7D9754EC205CF0BB0CBFD2B7 /* Assets.xcassets in Resources */,
 				E4A2AA8072E35AA63AF9570C /* scrcpy-server-v5.1 in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

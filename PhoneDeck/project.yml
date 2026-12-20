@@ -20,6 +20,7 @@ targets:
         CURRENT_PROJECT_VERSION: "1"
         SWIFT_VERSION: "5.0"
         GENERATE_INFOPLIST_FILE: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         INFOPLIST_KEY_CFBundleDisplayName: PhoneDeck
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.developer-tools
         # The iPhone's screen arrives over USB as a video source (like a camera).

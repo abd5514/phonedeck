@@ -37,13 +37,11 @@ struct DeviceListView: View {
 
     private var header: some View {
         HStack(spacing: 12) {
-            ZStack {
-                RoundedRectangle(cornerRadius: 9).fill(Theme.sun)
-                Image(systemName: "rectangle.portrait.on.rectangle.portrait.angled.fill")
-                    .font(.system(size: 15, weight: .semibold))
-                    .foregroundStyle(Theme.sunInk)
-            }
-            .frame(width: 32, height: 32)
+            Image(nsImage: NSApp.applicationIconImage)
+                .resizable()
+                .interpolation(.high)
+                .frame(width: 44, height: 44)
+                .padding(-4)   // the icon has its own transparent margin
             VStack(alignment: .leading, spacing: 1) {
                 Text("PhoneDeck").font(.system(size: 17, weight: .bold))
                 Text(summary).font(.system(size: 12)).foregroundStyle(Theme.muted)

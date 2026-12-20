@@ -1,4 +1,6 @@
-# PhoneDeck
+<p align="center"><img src="docs/logo.png" width="160" alt="PhoneDeck logo"></p>
+
+<h1 align="center">PhoneDeck</h1>
 
 A personal Vysor-style app for the Mac: see and control your Android phones and iPhones from the Mac, by cable or Wi-Fi, plus Android emulators and iOS Simulators. Click and type on the phone's screen as if you were holding it.
 
@@ -286,5 +288,7 @@ python3 scripts/example_test.py
 ---
 
 The design notes and the full build history are in [PLAN.md](PLAN.md).
+
+The app icon is drawn in code by `PhoneDeck/Tools/make_icon.swift` (run `swift Tools/make_icon.swift` in `PhoneDeck/` to redraw it).
 
 PhoneDeck is a personal project. The bundled scrcpy server is from [Genymobile/scrcpy](https://github.com/Genymobile/scrcpy) (Apache 2.0). WebDriverAgent is from [appium/WebDriverAgent](https://github.com/appium/WebDriverAgent) (BSD).
