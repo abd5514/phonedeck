@@ -285,6 +285,12 @@ Include a tiny Python helper (`phonedeck.py`) and one example test, for example:
 
 **Look (2026-12-20):** the school console's "sea and sand" look (school_bus_BE `public/console/css/look-sea.css`), always in its light version (`Sources/UI/Theme.swift` keeps the dark colours too; `.preferredColorScheme(.light)` in PhoneDeckApp picks light). The device list is Vysor-style cards in two groups (Phones; Emulators & Simulators) under a sky-tinted header with the sun-yellow logo; each card has its status pill, Scripts switch, Wi-Fi pill and a sea-blue "View" pill. Phone windows have their controls in a 52-pt teal side bar on the right (like the console's side menu) instead of a top toolbar (`SideRail`, `RailButton`); the window keeps the phone's shape with the bar beside it (`fitContent(to:side:)`). "On" buttons (sound, pin) show the console's active-menu pill; recording shows alarm red.
 
+**More polish (2026-12-21).**
+- **Phone-side icon.** WebDriverAgent shows on the iPhone's home screen as **PhoneDeck** with the PhoneDeck logo. `Tools/make_icon.swift` also draws a full-bleed iPhone icon (`Tools/iPhoneIcon.xcassets`); `Tools/brand_wda.sh` compiles it with `actool`, puts it and `CFBundleDisplayName` into the built `WebDriverAgentRunner-Runner.app`, and signs it again with the same certificate (by SHA-1) and entitlements. It works on a copy and does nothing when the stamp in Info.plist is current. `WDARunner` runs one zsh process per start: `build-for-testing` when needed, the branding, then `exec xcodebuild test-without-building`, so `isRunning` stays true throughout. Tested on the iPhone with the saved build and after a fresh build. Android installs no app (the scrcpy server is a temporary file), so there's no icon there.
+- **Side bar labels.** A Labels button at the bottom of the side bar (or right-click on the bar) shows a short name under every button; one setting (`railShowsLabels`) for all windows, and the window widens (52 → 74 pt bar) keeping the phone's shape.
+- **Volume removed.** On this iPhone the volume didn't move from WDA's `pressButton`, a raw HID consumer key, or even the phone's own buttons (sound routed to a device the phone can't set), so the volume buttons, ⌘↑/⌘↓ shortcuts and the API's `volumeUp`/`volumeDown` were removed on both platforms.
+- **Licence.** MIT for PhoneDeck (`LICENSE`); scrcpy's Apache 2.0 licence sits next to its server in `vendor/scrcpy/LICENSE`. The repo is public.
+
 ---
 
 ## Risks to know up front
