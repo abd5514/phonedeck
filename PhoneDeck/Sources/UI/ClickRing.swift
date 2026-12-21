@@ -1,5 +1,9 @@
 import AppKit
 
+/// Colour of the tap ring and swipe trail: a bright red (#E53935) that shows on
+/// light and dark phone screens alike.
+private let touchColor = NSColor(srgbRed: 0xE5 / 255.0, green: 0x39 / 255.0, blue: 0x35 / 255.0, alpha: 1)
+
 extension NSView {
     /// A ring where you clicked, shown at once, so you can see the click landed
     /// before the phone's answer arrives.
@@ -9,8 +13,8 @@ extension NSView {
         let r: CGFloat = 14
         ring.path = CGPath(ellipseIn: CGRect(x: -r, y: -r, width: 2 * r, height: 2 * r), transform: nil)
         ring.position = convert(event.locationInWindow, from: nil)
-        ring.fillColor = NSColor.white.withAlphaComponent(0.25).cgColor
-        ring.strokeColor = NSColor.white.withAlphaComponent(0.9).cgColor
+        ring.fillColor = touchColor.withAlphaComponent(0.25).cgColor
+        ring.strokeColor = touchColor.withAlphaComponent(0.95).cgColor
         ring.lineWidth = 2
         ring.zPosition = 100
         layer.addSublayer(ring)
@@ -35,7 +39,7 @@ final class DragTrail {
     private var path = CGMutablePath()
 
     init() {
-        line.strokeColor = NSColor.white.withAlphaComponent(0.8).cgColor
+        line.strokeColor = touchColor.withAlphaComponent(0.85).cgColor
         line.fillColor = nil
         line.lineWidth = 6
         line.lineCap = .round
