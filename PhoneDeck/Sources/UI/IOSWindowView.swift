@@ -84,6 +84,8 @@ struct IOSWindowView: View {
             RailButton(title: "Lock / wake (⌘P)", label: "Lock", symbol: "lock") { session.toggleLock() }
             RailDivider()
             RailButton(title: "Paste the Mac's clipboard (⌘V)", label: "Paste", symbol: "doc.on.clipboard") { session.pasteMacClipboard() }
+            RailButton(title: "Copy the iPhone's clipboard to the Mac (⌘C copies and sends in one go)",
+                       label: "Copy", symbol: "doc.on.doc") { session.copyPhoneClipboardToMac() }
             RailButton(title: session.isRecording ? "Stop and save the recording (⇧⌘R)" : "Record the screen to the Desktop (⇧⌘R)",
                        label: session.isRecording ? "Stop" : "Record", symbol: session.isRecording ? "stop.circle.fill" : "record.circle",
                        isOn: session.isRecording, alarm: true) { session.toggleRecording() }

@@ -139,6 +139,16 @@ final class WDAClient: @unchecked Sendable {
         _ = try await request("POST", sessionPath("/wda/apps/activate"), body: ["bundleId": bundleID])
     }
 
+    /// Reads the iPhone clipboard as text (nil when it holds no text). Like
+    /// `setPasteboard`, iOS only allows this while WDA's own app is in front; WDA
+    /// accepts iOS's "Allow Paste" question itself.
+    func getPasteboard() async throws -> String? {
+        guard let b64 = try await request("POST", sessionPath("/wda/getPasteboard"),
+                                          body: ["contentType": "plaintext"], timeout: 15) as? String,
+              let data = Data(base64Encoded: b64) else { return nil }
+        return String(data: data, encoding: .utf8)
+    }
+
     /// Sets the iPhone clipboard. iOS ignores this unless WDA's own app is in front.
     func setPasteboard(_ text: String) async throws {
         _ = try await request("POST", sessionPath("/wda/setPasteboard"),

@@ -351,6 +351,13 @@ final class IOSSession: ObservableObject {
         return false
     }
 
+    /// `xcrun simctl pbpaste <udid>`: the Simulator's clipboard text.
+    nonisolated private static func simulatorPaste(udid: String) throws -> String {
+        let r = Shell.runSync("/usr/bin/xcrun", ["simctl", "pbpaste", udid])
+        guard r.ok else { throw SessionError("simctl pbpaste failed") }
+        return r.stdout
+    }
+
     /// `xcrun simctl pbcopy <udid>` with the text on stdin.
     nonisolated private static func simulatorCopy(_ text: String, udid: String) throws {
         let process = Process()
@@ -700,12 +707,53 @@ final class IOSSession: ObservableObject {
         enqueue("shortcut") { try await $0.shortcut(key, modifiers: modifiers) }
     }
 
-    /// ⌘C / ⌘X on the iPhone. iOS doesn't let WebDriverAgent read what other apps copy,
-    /// so the text reaches the Mac through Universal Clipboard (same Apple ID, Handoff on).
+    /// ⌘C / ⌘X: copies (or cuts) on the iPhone, then reads the iPhone clipboard and puts
+    /// the text on the Mac clipboard. Doesn't depend on Universal Clipboard (Handoff).
+    /// iPhone: WDA's app comes to the front for a moment (iOS only lets the app in front
+    /// read the clipboard), then the app you were in comes back. Simulator: `simctl pbpaste`.
     func copy(cut: Bool) {
         shortcut(cut ? "x" : "c", .command)
-        show(cut ? "Cut on the iPhone" : "Copied on the iPhone",
-             seconds: 2)
+        copyPhoneClipboardToMac()
+    }
+
+    /// Reads the phone's clipboard and puts its text on the Mac clipboard. For text copied
+    /// on the phone itself (long-press → Copy), where ⌘C wasn't used.
+    func copyPhoneClipboardToMac() {
+        show("Copying from the iPhone…", seconds: 4)
+        if isSimulator {
+            let udid = self.udid
+            enqueue("copy to Mac", limit: false) { [weak self] _ in
+                try await Task.sleep(for: .milliseconds(300))   // let the app finish copying
+                let text = try await Task.detached { try Self.simulatorPaste(udid: udid) }.value
+                await self?.copiedToMac(text)
+            }
+            return
+        }
+        let wda = (try? WDAConfig.load())?.bundleID ?? "com.abd5514.WebDriverAgentRunner"
+        enqueue("copy to Mac", limit: false) { [weak self] client in
+            try await Task.sleep(for: .milliseconds(300))       // let the app finish copying
+            let previous = try await client.activeApp()
+            try await client.activate(wda + ".xctrunner")
+            let text: String?
+            do { text = try await client.getPasteboard() } catch {
+                if let previous { try? await client.activate(previous) }
+                throw error
+            }
+            if let previous { try await client.activate(previous) }
+            await self?.copiedToMac(text)
+        }
+    }
+
+    /// Puts text copied on the phone onto the Mac clipboard.
+    private func copiedToMac(_ text: String?) {
+        guard let text, !text.isEmpty else {
+            show("Nothing to copy: the iPhone clipboard has no text")
+            return
+        }
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(text, forType: .string)
+        log("copied \(text.count) characters to the Mac")
+        show("Copied to the Mac (\(text.count) characters)", seconds: 2)
     }
 
     /// ⌘V: pastes the Mac clipboard text. Short text is typed; longer text goes through the

@@ -228,6 +228,7 @@ The main window lists every device as a card. **View** opens a phone in its own 
 
 - **Mouse:** click to tap, drag to swipe, scroll to scroll. On Android, a right-click is Back.
 - **Keyboard:** typing goes to the phone. Copy on the Mac, then ⌘V on the phone window to paste.
+- **Copy from the phone:** ⌘C (or ⌘X) in the phone window copies on the phone and puts the text on the Mac clipboard. On an iPhone, text you copied on the phone itself (long-press → Copy) comes over with the **Copy** button in the side bar. The iPhone switches to the PhoneDeck helper app for about a second while it reads the clipboard.
 - **Drop files** on an Android window: an `.apk` installs, other files go to the phone's Download folder.
 
 | Shortcut | Android | iPhone |
