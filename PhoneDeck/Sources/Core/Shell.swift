@@ -22,7 +22,7 @@ enum Shell {
         lock.unlock()
         // Common install places first: no shell, so nothing can hang or ask for permission.
         let home = FileManager.default.homeDirectoryForCurrentUser.path
-        let dirs = ["/usr/bin", "/opt/homebrew/bin", "/usr/local/bin",
+        let dirs = ["/usr/bin", "/bin", "/opt/homebrew/bin", "/usr/local/bin",
                     home + "/Library/Android/sdk/platform-tools", home + "/Library/Android/sdk/emulator"]
         var path = dirs.map { $0 + "/" + tool }.first { FileManager.default.isExecutableFile(atPath: $0) }
         if path == nil {

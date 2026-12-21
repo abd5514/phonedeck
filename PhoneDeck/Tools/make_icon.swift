@@ -1,4 +1,5 @@
-// Draws PhoneDeck's logo (sea-and-sand colours) into the app icon set and docs/logo.png.
+// Draws PhoneDeck's logo (sea-and-sand colours) into the app icon set, docs/logo.png
+// and the iPhone icon (Tools/iPhoneIcon.xcassets).
 // Run from the PhoneDeck folder:  swift Tools/make_icon.swift
 import AppKit
 
@@ -8,15 +9,26 @@ func c(_ hex: UInt32, _ a: CGFloat = 1) -> CGColor {
 }
 
 /// Draws the logo on a 1024 × 1024 canvas (y goes up).
-func draw(_ g: CGContext) {
+/// `fullBleed`: the iPhone version. iOS rounds the corners itself, so the tile fills
+/// the whole square with no margin or shadow.
+func draw(_ g: CGContext, fullBleed: Bool = false) {
     let space = CGColorSpace(name: CGColorSpace.sRGB)!
     // macOS icon shape: 824-pt rounded square with a soft shadow.
     let tile = CGRect(x: 100, y: 100, width: 824, height: 824)
-    let shape = CGPath(roundedRect: tile, cornerWidth: 185, cornerHeight: 185, transform: nil)
-    g.saveGState()
-    g.setShadow(offset: CGSize(width: 0, height: -14), blur: 28, color: c(0x0C2E36, 0.35))
-    g.addPath(shape); g.setFillColor(c(0x0B7F8C)); g.fillPath()
-    g.restoreGState()
+    let shape: CGPath
+    if fullBleed {
+        // Stretch the 824-pt tile to the full 1024 square.
+        g.scaleBy(x: 1024 / 824, y: 1024 / 824)
+        g.translateBy(x: -100, y: -100)
+        shape = CGPath(rect: tile, transform: nil)
+        g.addPath(shape); g.setFillColor(c(0x0B7F8C)); g.fillPath()
+    } else {
+        shape = CGPath(roundedRect: tile, cornerWidth: 185, cornerHeight: 185, transform: nil)
+        g.saveGState()
+        g.setShadow(offset: CGSize(width: 0, height: -14), blur: 28, color: c(0x0C2E36, 0.35))
+        g.addPath(shape); g.setFillColor(c(0x0B7F8C)); g.fillPath()
+        g.restoreGState()
+    }
 
     g.saveGState()
     g.addPath(shape); g.clip()
@@ -85,7 +97,7 @@ func draw(_ g: CGContext) {
     g.addPath(arrow); g.setStrokeColor(c(0x0C2E36)); g.setLineWidth(9); g.setLineJoin(.round); g.strokePath()
 }
 
-func png(size: Int, to url: URL) throws {
+func png(size: Int, to url: URL, fullBleed: Bool = false) throws {
     let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: size, pixelsHigh: size, bitsPerSample: 8,
                                samplesPerPixel: 4, hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB,
                                bytesPerRow: 0, bitsPerPixel: 0)!
@@ -93,7 +105,7 @@ func png(size: Int, to url: URL) throws {
     let g = ctx.cgContext
     g.interpolationQuality = .high
     g.scaleBy(x: CGFloat(size) / 1024, y: CGFloat(size) / 1024)
-    draw(g)
+    draw(g, fullBleed: fullBleed)
     ctx.flushGraphics()
     try rep.representation(using: .png, properties: [:])!.write(to: url)
 }
@@ -111,8 +123,20 @@ for pt in [16, 32, 128, 256, 512] {
 let contents: [String: Any] = ["images": images, "info": ["author": "xcode", "version": 1]]
 try JSONSerialization.data(withJSONObject: contents, options: [.prettyPrinted, .sortedKeys])
     .write(to: set.appendingPathComponent("Contents.json"))
-try JSONSerialization.data(withJSONObject: ["info": ["author": "xcode", "version": 1]], options: .prettyPrinted)
+try JSONSerialization.data(withJSONObject: ["info": ["author": "xcode", "version": 1]], options: [.prettyPrinted, .sortedKeys])
     .write(to: URL(fileURLWithPath: "Sources/Assets.xcassets/Contents.json"))
 try FileManager.default.createDirectory(at: URL(fileURLWithPath: "../docs"), withIntermediateDirectories: true)
 try png(size: 512, to: URL(fileURLWithPath: "../docs/logo.png"))
+
+// The iPhone icon for WebDriverAgent (Tools/brand_wda.sh puts it into the built app).
+let phoneSet = URL(fileURLWithPath: "Tools/iPhoneIcon.xcassets/AppIcon.appiconset")
+try FileManager.default.createDirectory(at: phoneSet, withIntermediateDirectories: true)
+try png(size: 1024, to: phoneSet.appendingPathComponent("icon_1024.png"), fullBleed: true)
+let phoneContents: [String: Any] = [
+    "images": [["idiom": "universal", "platform": "ios", "size": "1024x1024", "filename": "icon_1024.png"]],
+    "info": ["author": "xcode", "version": 1]]
+try JSONSerialization.data(withJSONObject: phoneContents, options: [.prettyPrinted, .sortedKeys])
+    .write(to: phoneSet.appendingPathComponent("Contents.json"))
+try JSONSerialization.data(withJSONObject: ["info": ["author": "xcode", "version": 1]], options: [.prettyPrinted, .sortedKeys])
+    .write(to: URL(fileURLWithPath: "Tools/iPhoneIcon.xcassets/Contents.json"))
 print("icons written")

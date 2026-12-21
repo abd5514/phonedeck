@@ -184,7 +184,7 @@ You do this once, then every 7 days PhoneDeck re-signs by itself, because that's
    ios list
    ```
 
-6. **First start:** in PhoneDeck, click **View** on the iPhone. The first time, it builds and installs WebDriverAgent, which takes a few minutes. macOS may ask for your login password to use the signing key; click **Always Allow**.
+6. **First start:** in PhoneDeck, click **View** on the iPhone. The first time, it builds and installs WebDriverAgent, which takes a few minutes. It shows on the iPhone's home screen as **PhoneDeck**; leave it installed. macOS may ask for your login password to use the signing key; click **Always Allow**.
 7. **Trust your developer profile on the iPhone:** the first start fails with an "untrusted developer" message. On the iPhone go to Settings → General → **VPN & Device Management** → your Apple ID → **Trust**. Then click **Try Again** in PhoneDeck.
 8. **Allow the camera and microphone** when macOS asks. The iPhone's screen reaches the Mac over USB as a video source, like a camera. Its sound is meant to come the same way, but that doesn't work yet: the Mac receives silence, and the phone keeps playing on its own speaker.
 
@@ -289,6 +289,12 @@ python3 scripts/example_test.py
 
 The design notes and the full build history are in [PLAN.md](PLAN.md).
 
-The app icon is drawn in code by `PhoneDeck/Tools/make_icon.swift` (run `swift Tools/make_icon.swift` in `PhoneDeck/` to redraw it).
+The app icon is drawn in code by `PhoneDeck/Tools/make_icon.swift` (run `swift Tools/make_icon.swift` in `PhoneDeck/` to redraw it). It also draws the iPhone version that `PhoneDeck/Tools/brand_wda.sh` puts on WebDriverAgent, so the helper app shows on the iPhone's home screen as **PhoneDeck** with the same logo.
 
-PhoneDeck is a personal project. The bundled scrcpy server is from [Genymobile/scrcpy](https://github.com/Genymobile/scrcpy) (Apache 2.0). WebDriverAgent is from [appium/WebDriverAgent](https://github.com/appium/WebDriverAgent) (BSD).
+## License
+
+PhoneDeck is released under the [MIT License](LICENSE).
+
+It includes or uses other projects under their own licenses:
+- The scrcpy server (`vendor/scrcpy/`) is from [Genymobile/scrcpy](https://github.com/Genymobile/scrcpy), Apache License 2.0. Its license is in [vendor/scrcpy/LICENSE](vendor/scrcpy/LICENSE).
+- WebDriverAgent is from [appium/WebDriverAgent](https://github.com/appium/WebDriverAgent), BSD license. It isn't in this repo; you clone it during setup.
