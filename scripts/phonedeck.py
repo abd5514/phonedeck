@@ -74,7 +74,7 @@ class Device:
         _call("POST", self._p + "/type", {"text": text})
 
     def press(self, button):
-        """home, back (Android), recents (Android), volumeUp, volumeDown, lock, unlock, enter."""
+        """home, back (Android), recents (Android), power (Android), lock, unlock, enter."""
         _call("POST", self._p + "/press", {"button": button})
 
     def launch(self, app):

@@ -238,7 +238,7 @@ PhoneDeck runs a small HTTP server on `127.0.0.1:7777` (local only) so any scrip
 | `POST /devices/{id}/tap` `{x, y}` | tap |
 | `POST /devices/{id}/swipe` `{x1, y1, x2, y2, ms}` | swipe |
 | `POST /devices/{id}/type` `{text}` | type text in the focused field |
-| `POST /devices/{id}/press` `{button}` | home / back / volumeUp … |
+| `POST /devices/{id}/press` `{button}` | home / back / lock … (volume removed) |
 | `GET /devices/{id}/screenshot` | PNG |
 | `POST /devices/{id}/app/launch` `{bundleId or package}` | open an app |
 | `POST /devices/{id}/install` `{path}` | install `.apk` / `.app` |

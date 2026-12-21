@@ -226,7 +226,7 @@ final class LocalAPIServer: @unchecked Sendable {
         "POST /devices/{id}/tap      {x, y}",
         "POST /devices/{id}/swipe    {x1, y1, x2, y2, ms}",
         "POST /devices/{id}/type     {text}      into the focused field",
-        "POST /devices/{id}/press    {button}    home, back (Android), recents (Android), volumeUp, volumeDown, lock, unlock (iOS), enter",
+        "POST /devices/{id}/press    {button}    home, back (Android), recents (Android), power (Android), lock, unlock (iOS), enter",
         "GET  /devices/{id}/screenshot           PNG",
         "GET  /devices/{id}/find?text=Login      elements whose text/label contains it, with center x, y",
         "POST /devices/{id}/app/launch     {bundleId} or {package}",

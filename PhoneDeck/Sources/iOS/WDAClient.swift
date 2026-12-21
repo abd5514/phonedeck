@@ -116,11 +116,6 @@ final class WDAClient: @unchecked Sendable {
 
     // MARK: Buttons / apps / clipboard
 
-    /// "volumeUp" or "volumeDown" (also "home").
-    func pressButton(_ name: String) async throws {
-        _ = try await request("POST", sessionPath("/wda/pressButton"), body: ["name": name], timeout: 5)
-    }
-
     func isLocked() async throws -> Bool {
         (try await request("GET", "/wda/locked") as? Bool) ?? false
     }

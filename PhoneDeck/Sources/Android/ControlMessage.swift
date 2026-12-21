@@ -113,7 +113,7 @@ enum ControlMessage {
 enum AndroidKey {
     static let home: Int32 = 3, back: Int32 = 4
     static let dpadUp: Int32 = 19, dpadDown: Int32 = 20, dpadLeft: Int32 = 21, dpadRight: Int32 = 22
-    static let volumeUp: Int32 = 24, volumeDown: Int32 = 25, power: Int32 = 26
+    static let power: Int32 = 26
     static let a: Int32 = 29, zero: Int32 = 7
     static let tab: Int32 = 61, space: Int32 = 62, enter: Int32 = 66, del: Int32 = 67
     static let pageUp: Int32 = 92, pageDown: Int32 = 93

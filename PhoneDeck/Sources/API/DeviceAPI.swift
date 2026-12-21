@@ -109,7 +109,7 @@ actor DeviceAPI {
 
     func press(_ id: String, button: String) async throws {
         if try await device(id).platform == .android {
-            let codes = ["home": 3, "back": 4, "recents": 187, "volumeup": 24, "volumedown": 25,
+            let codes = ["home": 3, "back": 4, "recents": 187,
                          "power": 26, "lock": 223, "unlock": 224, "enter": 66]
             guard let code = codes[button.lowercased()] else {
                 throw APIError(400, "Android buttons: \(codes.keys.sorted().joined(separator: ", "))")
@@ -119,12 +119,10 @@ actor DeviceAPI {
             try await withWDA(id) { client in
                 switch button.lowercased() {
                 case "home": _ = try await client.request("POST", "/wda/homescreen")
-                case "volumeup": try await client.pressButton("volumeUp")
-                case "volumedown": try await client.pressButton("volumeDown")
                 case "lock": try await client.lock()
                 case "unlock": try await client.unlock()
                 case "enter": try await client.typeText("\n")
-                default: throw APIError(400, "iOS buttons: home, volumeUp, volumeDown, lock, unlock, enter")
+                default: throw APIError(400, "iOS buttons: home, lock, unlock, enter")
                 }
             }
         }
