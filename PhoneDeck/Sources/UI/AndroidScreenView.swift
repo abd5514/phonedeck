@@ -13,7 +13,7 @@ import SwiftUI
 /// | typing                     | text into the focused field            |
 /// | ⌘V / ⌘C / ⌘X               | paste Mac clipboard / copy / cut       |
 /// | ⌘H ⌘B ⌘S                   | Home, Back, recent apps                |
-/// | ⌘↑ ⌘↓ ⌘P                   | volume up/down, power                  |
+/// | ⌘P                         | power                                  |
 /// | ⌘N / ⇧⌘N                   | open / close notifications             |
 /// | ⌘R                         | rotate                                 |
 /// | ⌘A ⌘Z ⇧⌘Z ⌘F … (any other) | Ctrl+key: select all, undo, redo, find |
@@ -166,8 +166,6 @@ final class ScreenInputView: NSView {
         case ("r", _) where shift: session.toggleRecording()                 // ⇧⌘R record
         case ("r", _): session.send(ControlMessage.rotate())
         case ("n", _): session.send(shift ? ControlMessage.collapse() : ControlMessage.expandNotifications())
-        case (_, 126): session.pressKey(AndroidKey.volumeUp)     // ⌘↑
-        case (_, 125): session.pressKey(AndroidKey.volumeDown)   // ⌘↓
         // Text navigation like on the Mac
         case (_, 123): session.pressKey(AndroidKey.moveHome, metaState: shiftMeta)   // ⌘← line start (⇧ selects)
         case (_, 124): session.pressKey(AndroidKey.moveEnd, metaState: shiftMeta)    // ⌘→ line end (⇧ selects)

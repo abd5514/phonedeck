@@ -235,7 +235,6 @@ The main window lists every device as a card. **View** opens a phone in its own 
 | ⌘H | Home | Home |
 | ⌘S | Recent apps | App switcher |
 | ⌘B | Back | — |
-| ⌘↑ / ⌘↓ | Volume | Volume |
 | ⌘N / ⇧⌘N | Notifications / close panels | Notification Center / Control Center |
 | ⌘P | Screen on/off | Lock / wake |
 | ⌘R | Rotate | — |

@@ -648,7 +648,6 @@ final class IOSSession: ObservableObject {
 
     // MARK: Buttons
 
-    func volume(up: Bool) { enqueue("volume") { try await $0.pressButton(up ? "volumeUp" : "volumeDown") } }
 
     /// Lock if unlocked; wake if locked (a passcode still has to be entered on the screen).
     func toggleLock() {

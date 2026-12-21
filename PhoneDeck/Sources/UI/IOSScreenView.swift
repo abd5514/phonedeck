@@ -16,7 +16,6 @@ import SwiftUI
 /// | ⌘H / ⌘S                     | Home / app switcher                      |
 /// | ⌘N / ⇧⌘N                    | Notification Center / Control Center     |
 /// | ⌘P                          | lock / wake                              |
-/// | ⌘↑ / ⌘↓                     | volume up / down                         |
 ///
 /// Arrow keys can't be sent to an iPhone this way (iOS ignores them from WebDriverAgent).
 ///
@@ -119,11 +118,6 @@ final class IOSInputView: NSView {
         let shift = event.modifierFlags.contains(.shift)
         let key = event.shortcutKey
 
-        switch event.keyCode {
-        case 126: session.volume(up: true); return true      // ⌘↑
-        case 125: session.volume(up: false); return true     // ⌘↓
-        default: break
-        }
         switch key {
         case "w", "q", "m", ",", "`":                       // stay with the Mac
             return false
