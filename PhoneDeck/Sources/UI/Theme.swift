@@ -46,6 +46,9 @@ enum Theme {
 
     /// Width of the button bar beside a phone's screen.
     static let railWidth: CGFloat = 52
+    /// The side bar with a label under each button.
+    static let railWidthLabeled: CGFloat = 74
+    static func railWidth(labels: Bool) -> CGFloat { labels ? railWidthLabeled : railWidth }
 }
 
 extension Color {
@@ -109,19 +112,36 @@ struct SecondaryButtonStyle: ButtonStyle {
 
 /// One button on a phone window's side bar: light ink on teal; "on" is the console's
 /// active-menu pill (white in light mode). Recording uses the alarm red.
+/// Whether the side bars show a label under each button (one setting for all windows).
+enum RailLabels {
+    static let key = "railShowsLabels"
+}
+
 struct RailButton: View {
+    /// Tooltip: the full description, with the shortcut.
     let title: String
+    /// The short name shown under the icon when labels are on.
+    var label: String? = nil
     let symbol: String
     var isOn = false
     var alarm = false
     let action: () -> Void
     @State private var hovering = false
+    @AppStorage(RailLabels.key) private var showLabels = false
 
     var body: some View {
         Button(action: action) {
-            Image(systemName: symbol)
-                .font(.system(size: 15, weight: .medium))
-                .frame(width: 36, height: 34)
+            VStack(spacing: 3) {
+                Image(systemName: symbol)
+                    .font(.system(size: 15, weight: .medium))
+                if showLabels, let label {
+                    Text(label)
+                        .font(.system(size: 9.5, weight: .medium))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                }
+            }
+                .frame(width: showLabels ? 64 : 36, height: showLabels ? 44 : 34)
                 .foregroundStyle(isOn ? (alarm ? Color.white : Theme.railActiveInk) : (hovering ? Color.white : Theme.railInk))
                 .background(RoundedRectangle(cornerRadius: 12)
                     .fill(isOn ? (alarm ? Theme.danger : Theme.railActive)
@@ -139,14 +159,23 @@ struct RailButton: View {
 /// The vertical button bar on the right of a phone's screen, like the console's side menu.
 struct SideRail<Content: View>: View {
     @ViewBuilder let content: Content
+    @AppStorage(RailLabels.key) private var showLabels = false
 
     var body: some View {
         ScrollView(.vertical, showsIndicators: false) {
-            VStack(spacing: 4) { content }
+            VStack(spacing: 4) {
+                content
+                RailDivider()
+                RailButton(title: showLabels ? "Hide the button labels" : "Show a label under each button",
+                           label: "Labels", symbol: "textformat") { showLabels.toggle() }
+            }
                 .padding(.vertical, 10)
                 .frame(maxWidth: .infinity)
         }
-        .frame(width: Theme.railWidth)
+        .frame(width: Theme.railWidth(labels: showLabels))
+        .contextMenu {
+            Toggle("Show Button Labels", isOn: $showLabels)
+        }
         .frame(maxHeight: .infinity)
         .background(LinearGradient(colors: [Theme.rail, Theme.rail2], startPoint: .top, endPoint: .bottom))
     }

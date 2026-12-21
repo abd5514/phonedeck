@@ -36,7 +36,9 @@ extension NSWindow {
     /// Keeps the area under the toolbar in the phone's shape. Called when the shape
     /// changes (first frame, rotation); also snaps back after every manual resize,
     /// keeping the height the user chose.
-    func fitContent(to size: CGSize, side: CGFloat = 0) {
+    /// `keepHeight`: keep the window's height and fix the width (used when the side bar
+    /// changes width), instead of keeping the longest side.
+    func fitContent(to size: CGSize, side: CGFloat = 0, keepHeight: Bool = false) {
         guard size.width > 0, size.height > 0 else { return }
         if let shape = objc_getAssociatedObject(self, &phoneShapeKey) as? PhoneShape {
             shape.size = size
@@ -51,7 +53,7 @@ extension NSWindow {
             }
             objc_setAssociatedObject(self, &phoneShapeKey, shape, .OBJC_ASSOCIATION_RETAIN)
         }
-        applyShape(size, side: side, keepHeight: false)
+        applyShape(size, side: side, keepHeight: keepHeight)
     }
 
     private func applyShape(_ size: CGSize, side: CGFloat, keepHeight: Bool) {
@@ -149,7 +151,7 @@ struct PinRailButton: View {
 
     var body: some View {
         RailButton(title: pinned ? "Always on top: on (click to turn off)" : "Keep this window above other windows",
-                   symbol: pinned ? "pin.fill" : "pin", isOn: pinned) {
+                   label: "On top", symbol: pinned ? "pin.fill" : "pin", isOn: pinned) {
             pinned.toggle()
             window?.setPinned(pinned)
         }

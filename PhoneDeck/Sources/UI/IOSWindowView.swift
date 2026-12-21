@@ -5,6 +5,7 @@ import SwiftUI
 struct IOSWindowView: View {
     @StateObject private var session: IOSSession
     @State private var window: NSWindow?
+    @AppStorage(RailLabels.key) private var showLabels = false
 
     init(udid: String, name: String) {
         _session = StateObject(wrappedValue: IOSSession(udid: udid, name: name))
@@ -22,7 +23,10 @@ struct IOSWindowView: View {
         .toolbarBackground(Theme.background, for: .windowToolbar)
         .task { await session.start() }
         .onDisappear { session.stop() }
-        .onChange(of: session.screenSize) { _, size in window?.fitContent(to: size, side: Theme.railWidth) }
+        .onChange(of: session.screenSize) { _, size in window?.fitContent(to: size, side: Theme.railWidth(labels: showLabels)) }
+        .onChange(of: showLabels) { _, on in
+            window?.fitContent(to: session.screenSize, side: Theme.railWidth(labels: on), keepHeight: true)
+        }
     }
 
     // MARK: Pieces
@@ -72,29 +76,29 @@ struct IOSWindowView: View {
 
     private var rail: some View {
         SideRail {
-            RailButton(title: "Home (⌘H)", symbol: "circle") { session.home() }
-            RailButton(title: "App switcher (⌘S)", symbol: "square.stack") { session.appSwitcher() }
+            RailButton(title: "Home (⌘H)", label: "Home", symbol: "circle") { session.home() }
+            RailButton(title: "App switcher (⌘S)", label: "Switcher", symbol: "square.stack") { session.appSwitcher() }
             RailDivider()
-            RailButton(title: "Volume up (⌘↑)", symbol: "speaker.plus") { session.volume(up: true) }
-            RailButton(title: "Volume down (⌘↓)", symbol: "speaker.minus") { session.volume(up: false) }
-            RailButton(title: "Notification Center (⌘N)", symbol: "bell") { session.pullDown(controlCenter: false) }
-            RailButton(title: "Control Center (⇧⌘N)", symbol: "switch.2") { session.pullDown(controlCenter: true) }
-            RailButton(title: "Lock / wake (⌘P)", symbol: "lock") { session.toggleLock() }
+            RailButton(title: "Volume up (⌘↑)", label: "Vol +", symbol: "speaker.plus") { session.volume(up: true) }
+            RailButton(title: "Volume down (⌘↓)", label: "Vol −", symbol: "speaker.minus") { session.volume(up: false) }
+            RailButton(title: "Notification Center (⌘N)", label: "Notifications", symbol: "bell") { session.pullDown(controlCenter: false) }
+            RailButton(title: "Control Center (⇧⌘N)", label: "Control", symbol: "switch.2") { session.pullDown(controlCenter: true) }
+            RailButton(title: "Lock / wake (⌘P)", label: "Lock", symbol: "lock") { session.toggleLock() }
             RailDivider()
-            RailButton(title: "Paste the Mac's clipboard (⌘V)", symbol: "doc.on.clipboard") { session.pasteMacClipboard() }
+            RailButton(title: "Paste the Mac's clipboard (⌘V)", label: "Paste", symbol: "doc.on.clipboard") { session.pasteMacClipboard() }
             RailButton(title: session.isRecording ? "Stop and save the recording (⇧⌘R)" : "Record the screen to the Desktop (⇧⌘R)",
-                       symbol: session.isRecording ? "stop.circle.fill" : "record.circle",
+                       label: session.isRecording ? "Stop" : "Record", symbol: session.isRecording ? "stop.circle.fill" : "record.circle",
                        isOn: session.isRecording, alarm: true) { session.toggleRecording() }
             if !session.isSimulator {
                 RailButton(title: session.soundOnMac ? "Sound plays on the Mac (click: back to the phone)" : "Sound plays on the phone (click: play on the Mac)",
-                           symbol: session.soundOnMac ? "speaker.wave.2.fill" : "speaker.slash",
+                           label: "Sound", symbol: session.soundOnMac ? "speaker.wave.2.fill" : "speaker.slash",
                            isOn: session.soundOnMac) { session.setSoundOnMac(!session.soundOnMac) }
             }
             PinRailButton(id: session.udid, window: window)
             if !session.isSimulator {
                 RailDivider()
                 RailButton(title: "Re-sign WebDriverAgent (needed every 7 days with a free Apple account)",
-                           symbol: "signature") { session.resign() }
+                           label: "Re-sign", symbol: "signature") { session.resign() }
             }
         }
     }

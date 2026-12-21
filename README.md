@@ -224,7 +224,7 @@ Both work the same way in PhoneDeck. The only difference is how you get the team
 
 ## 7. Using PhoneDeck
 
-The main window lists every device as a card. **View** opens a phone in its own window: the screen on the left, buttons on the right. Hover over a button to see what it does.
+The main window lists every device as a card. **View** opens a phone in its own window: the screen on the left, buttons on the right. Hover over a button to see what it does, or click **Labels** at the bottom of the bar (or right-click the bar) to show a name under every button. The choice applies to all phone windows.
 
 - **Mouse:** click to tap, drag to swipe, scroll to scroll. On Android, a right-click is Back.
 - **Keyboard:** typing goes to the phone. Copy on the Mac, then ⌘V on the phone window to paste.
