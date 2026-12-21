@@ -23,6 +23,13 @@ struct IOSWindowView: View {
         .toolbarBackground(Theme.background, for: .windowToolbar)
         .task { await session.start() }
         .onDisappear { session.stop() }
+        // Leaving the window: new text copied on the phone goes to the Mac clipboard.
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didResignKeyNotification)) { note in
+            if let window, note.object as? NSWindow === window { session.syncPhoneClipboardOnLeave() }
+        }
+        .onChange(of: session.state) { _, state in
+            if state == .streaming { session.notePhoneClipboard() }
+        }
         .onChange(of: session.screenSize) { _, size in window?.fitContent(to: size, side: Theme.railWidth(labels: showLabels)) }
         .onChange(of: showLabels) { _, on in
             window?.fitContent(to: session.screenSize, side: Theme.railWidth(labels: on), keepHeight: true)

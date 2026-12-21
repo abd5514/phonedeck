@@ -187,6 +187,7 @@ You do this once, then every 7 days PhoneDeck re-signs by itself, because that's
 6. **First start:** in PhoneDeck, click **View** on the iPhone. The first time, it builds and installs WebDriverAgent, which takes a few minutes. It shows on the iPhone's home screen as **PhoneDeck**; leave it installed. macOS may ask for your login password to use the signing key; click **Always Allow**.
 7. **Trust your developer profile on the iPhone:** the first start fails with an "untrusted developer" message. On the iPhone go to Settings → General → **VPN & Device Management** → your Apple ID → **Trust**. Then click **Try Again** in PhoneDeck.
 8. **Allow the camera and microphone** when macOS asks. The iPhone's screen reaches the Mac over USB as a video source, like a camera. Its sound is meant to come the same way, but that doesn't work yet: the Mac receives silence, and the phone keeps playing on its own speaker.
+9. **Let PhoneDeck read the iPhone clipboard:** on the iPhone open Settings → Apps → **PhoneDeck** → **Paste from Other Apps** → **Allow**. Without it, iOS answers "Operation not authorized" and copying from the iPhone to the Mac stays empty. (The setting appears once PhoneDeck has tried to read the clipboard; press ⌘C in the iPhone window once if it isn't listed yet.)
 
 Now the screen appears, and you can click and type on it.
 
@@ -228,7 +229,7 @@ The main window lists every device as a card. **View** opens a phone in its own 
 
 - **Mouse:** click to tap, drag to swipe, scroll to scroll. On Android, a right-click is Back.
 - **Keyboard:** typing goes to the phone. Copy on the Mac, then ⌘V on the phone window to paste.
-- **Copy from the phone:** ⌘C (or ⌘X) in the phone window copies on the phone and puts the text on the Mac clipboard. On an iPhone, text you copied on the phone itself (long-press → Copy) comes over with the **Copy** button in the side bar. The iPhone switches to the PhoneDeck helper app for about a second while it reads the clipboard.
+- **Copy from the phone:** text you copy on the phone goes to the Mac clipboard by itself when you leave the phone window (switch to another Mac app, then paste). ⌘C / ⌘X in the phone window, or the **Copy** button in the iPhone side bar, send it straight away. On an iPhone, PhoneDeck has to show its helper app for about a second each time it reads the clipboard (iOS only lets the app in front read it), and it needs the one-time **Paste from Other Apps** setting from step 9 of the iPhone setup. Only text copied on the phone *since you opened the window* is sent, so whatever you copied on the Mac stays until you copy something new on the phone.
 - **Drop files** on an Android window: an `.apk` installs, other files go to the phone's Download folder.
 
 | Shortcut | Android | iPhone |

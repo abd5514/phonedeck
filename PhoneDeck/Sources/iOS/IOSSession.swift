@@ -720,36 +720,90 @@ final class IOSSession: ObservableObject {
     /// on the phone itself (long-press → Copy), where ⌘C wasn't used.
     func copyPhoneClipboardToMac() {
         show("Copying from the iPhone…", seconds: 4)
-        if isSimulator {
-            let udid = self.udid
-            enqueue("copy to Mac", limit: false) { [weak self] _ in
-                try await Task.sleep(for: .milliseconds(300))   // let the app finish copying
-                let text = try await Task.detached { try Self.simulatorPaste(udid: udid) }.value
-                await self?.copiedToMac(text)
-            }
-            return
+        readPhoneClipboard("copy to Mac", afterCopy: true) { [weak self] text, ok in
+            if ok { self?.copiedToMac(text) } else { self?.show("Couldn't read the iPhone clipboard") }
         }
+    }
+
+    // MARK: Automatic copy to the Mac
+
+    /// The phone clipboard text as last seen; nil until the first look after connecting.
+    private var lastPhoneClipboard: String?
+    private var clipboardCheckRunning = false
+
+    /// First look at the phone clipboard after connecting, so leaving the window later
+    /// only sends text copied on the phone *since then* (an old clipboard never replaces
+    /// what you copied on the Mac).
+    func notePhoneClipboard() {
+        guard lastPhoneClipboard == nil, !clipboardCheckRunning else { return }
+        clipboardCheckRunning = true
+        readPhoneClipboard("clipboard first look", afterCopy: false) { [weak self] text, ok in
+            guard let self else { return }
+            clipboardCheckRunning = false
+            // A failed look records nothing, so a later check can't mistake old text for new.
+            if ok { lastPhoneClipboard = text ?? "" }
+        }
+    }
+
+    /// Called when the iPhone window stops being the front window: if the phone clipboard
+    /// has new text, it goes to the Mac clipboard. The phone shows WDA's app for about a
+    /// second while it's read (iOS only lets the app in front read the clipboard).
+    func syncPhoneClipboardOnLeave() {
+        guard state == .streaming, !clipboardCheckRunning else { return }
+        guard lastPhoneClipboard != nil else { notePhoneClipboard(); return }
+        clipboardCheckRunning = true
+        readPhoneClipboard("clipboard check", afterCopy: false) { [weak self] text, ok in
+            guard let self else { return }
+            clipboardCheckRunning = false
+            guard ok, let text, !text.isEmpty, text != lastPhoneClipboard else { return }
+            if NSPasteboard.general.string(forType: .string) == text {   // already there
+                lastPhoneClipboard = text
+                return
+            }
+            copiedToMac(text)
+        }
+    }
+
+    /// Reads the phone clipboard text in the input queue and hands it to `done` on the main
+    /// actor, with `ok` false when the read failed (text is nil then too). `afterCopy` waits a moment so
+    /// a ⌘C just sent has finished.
+    private func readPhoneClipboard(_ name: String, afterCopy: Bool,
+                                    then done: @escaping @MainActor (String?, Bool) -> Void) {
+        let simulator = isSimulator, udid = self.udid
         let wda = (try? WDAConfig.load())?.bundleID ?? "com.abd5514.WebDriverAgentRunner"
-        enqueue("copy to Mac", limit: false) { [weak self] client in
-            try await Task.sleep(for: .milliseconds(300))       // let the app finish copying
-            let previous = try await client.activeApp()
-            try await client.activate(wda + ".xctrunner")
-            let text: String?
-            do { text = try await client.getPasteboard() } catch {
-                if let previous { try? await client.activate(previous) }
+        // enqueue drops the job when not streaming; answer now so the caller isn't left waiting.
+        guard state == .streaming, client != nil else { done(nil, false); return }
+        enqueue(name, limit: false) { client in
+            var text: String?
+            do {
+                if afterCopy { try await Task.sleep(for: .milliseconds(300)) }
+                if simulator {
+                    text = try await Task.detached { try Self.simulatorPaste(udid: udid) }.value
+                } else {
+                    let previous = try await client.activeApp()
+                    try await client.activate(wda + ".xctrunner")
+                    do { text = try await client.getPasteboard() } catch {
+                        if let previous { try? await client.activate(previous) }
+                        throw error
+                    }
+                    if let previous { try await client.activate(previous) }
+                }
+            } catch {
+                await done(nil, false)
                 throw error
             }
-            if let previous { try await client.activate(previous) }
-            await self?.copiedToMac(text)
+            await done(text, true)
         }
     }
 
     /// Puts text copied on the phone onto the Mac clipboard.
     private func copiedToMac(_ text: String?) {
         guard let text, !text.isEmpty else {
+            log("copy to Mac: the phone clipboard has no text")
             show("Nothing to copy: the iPhone clipboard has no text")
             return
         }
+        lastPhoneClipboard = text
         NSPasteboard.general.clearContents()
         NSPasteboard.general.setString(text, forType: .string)
         log("copied \(text.count) characters to the Mac")
