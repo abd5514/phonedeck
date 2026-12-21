@@ -83,8 +83,6 @@ struct AndroidWindowView: View {
             RailButton(title: "Home (⌘H)", label: "Home", symbol: "circle") { session.pressKey(AndroidKey.home) }
             RailButton(title: "Recent apps (⌘S)", label: "Recents", symbol: "square.on.square") { session.pressKey(AndroidKey.appSwitch) }
             RailDivider()
-            RailButton(title: "Volume up (⌘↑)", label: "Vol +", symbol: "speaker.plus") { session.pressKey(AndroidKey.volumeUp) }
-            RailButton(title: "Volume down (⌘↓)", label: "Vol −", symbol: "speaker.minus") { session.pressKey(AndroidKey.volumeDown) }
             RailButton(title: "Rotate (⌘R)", label: "Rotate", symbol: "rotate.right") { session.send(ControlMessage.rotate()) }
             RailButton(title: "Notifications (⌘N; ⇧⌘N closes)", label: "Notifications", symbol: "bell") { session.send(ControlMessage.expandNotifications()) }
             RailButton(title: "Screen on / off (⌘P)", label: "Power", symbol: "power") { session.pressPower() }
