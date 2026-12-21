@@ -35,7 +35,7 @@ PhoneDeck.app (SwiftUI, App Sandbox OFF — it runs adb/xcodebuild/go-ios)
 │   └── AutomationServer   local HTTP API on 127.0.0.1 for test scripts (Phase 7)
 └── UI/
     ├── DeviceListView     main window: phones, emulators, Simulators, Connect buttons
-    ├── PhoneWindow        one window per phone: video + toolbar (Home, Back, Volume, Rotate, Screenshot)
+    ├── PhoneWindow        one window per phone: video + toolbar (Home, Back, Rotate, Screenshot)
     └── InputMapper        view coordinates → device coordinates (pixels for Android, points for iOS)
 ```
 
@@ -94,12 +94,12 @@ Not tested yet: rotation (landscape apps), and the window does not resize itself
 1. `ControlEncoder`: encode scrcpy control messages (big-endian binary):
    - inject touch (mouse down/move/up → action, pointer id, x, y, screen w/h, pressure)
    - inject scroll (trackpad/wheel)
-   - inject keycode (Back, Home, App switch, Volume, Power)
+   - inject keycode (Back, Home, App switch, Power)
    - inject text (typing)
    - set clipboard / get clipboard
 2. `InputMapper`: map the click point in the view → device pixels (handle letterboxing and rotation).
 3. Keyboard: Mac key events → Android keycodes; plain text → inject-text.
-4. Toolbar: Back, Home, Recents, Volume ±, Power, Screenshot (`adb exec-out screencap -p`).
+4. Toolbar: Back, Home, Recents, Power, Screenshot (`adb exec-out screencap -p`).
 5. Drag-and-drop onto the window: `.apk` → `adb install`, other files → `adb push /sdcard/Download/`.
 6. **Clipboard, both ways:**
    - Mac → Android: Cmd+V in the Android window → scrcpy *set clipboard* message with the paste flag on (sets the phone clipboard and pastes into the focused field).
@@ -110,7 +110,7 @@ Not tested yet: rotation (landscape apps), and the window does not resize itself
 
 **✅ Phase 2 built (2026-12-20).** Code: `Android/ControlMessage.swift` (v5.1 binary messages), `UI/AndroidScreenView.swift` (mouse/keyboard → phone), session `send`/clipboard reader/screenshot/drop in `Android/ScrcpySession.swift`, toolbar + drop + rotation resize in `UI/AndroidWindowView.swift`.
 Tested on the Honor phone: drag (opened notifications), tap (search bar, Settings search box), toolbar Back, ⌘S recent apps, ⌘H Home, typing text ("wifi"), Backspace, window snaps to the phone's shape, cleanup on close.
-Not tested by me (the test tool can't send these, or they would change things on the phone/Mac): right-click Back, middle-click Home, scroll wheel/trackpad, ⌥-drag pinch, ⌘V/⌘C clipboard both ways, drag-and-drop install/copy, screenshot to Desktop, ⌘R rotation + window resize, volume.
+Not tested by me (the test tool can't send these, or they would change things on the phone/Mac): right-click Back, middle-click Home, scroll wheel/trackpad, ⌥-drag pinch, ⌘V/⌘C clipboard both ways, drag-and-drop install/copy, screenshot to Desktop, ⌘R rotation + window resize.
 
 **Phase 3 — built and tested (2026-12-20):**
 - Connect on the iPhone row opens an iPhone window. PhoneDeck forwards WDA (8100) and MJPEG (9100) over USB with `ios forward`. If WDA isn't answering, it starts it itself (`xcodebuild … test`; ready in ~20 s), and stops it again on close/quit.
@@ -157,7 +157,7 @@ Not tested by me (the test tool can't send these, or they would change things on
 1. Drag → W3C actions with moves (swipe, scroll lists, pull-down Control Center/Notifications from the edges).
 2. Long press → down + pause 600 ms + up.
 3. Typing → `POST /session/{id}/wda/keys` (`value: [chars]`); Return/Backspace via special keys.
-4. Buttons → `POST /wda/homescreen`, `POST /session/{id}/wda/pressButton` (`volumeUp`, `volumeDown`), lock/unlock (`/wda/lock`, `/wda/unlock`).
+4. Buttons → `POST /wda/homescreen`, lock/unlock (`/wda/lock`, `/wda/unlock`).
 5. App switcher → slow swipe up from the bottom edge.
 6. Scroll wheel/trackpad → short drags in that direction.
 7. "Re-sign" button in the app: re-runs the xcodebuild step when the 7-day profile expires (detect the launch failure message).
@@ -171,8 +171,8 @@ Not tested by me (the test tool can't send these, or they would change things on
 **Phase 4 — built and tested (2026-12-20):**
 - Measured first (Settings search box): `/wda/keys` types text in ~0.3 s and handles Delete (`\b`) and Return. The hardware-key route (`/wda/element/0/keyboardInput`) does ⌘ shortcuts (⌘A, ⌘C, ⌘V, ⌘Z) but not arrows or Delete. Arrow keys can't be sent to an iPhone at all this way (shows a hint).
 - Clipboard: iOS ignores WDA's clipboard while WDA is in the background. Mac → iPhone (⌘V): text up to 200 characters is typed; longer text briefly brings WDA to the front, sets the clipboard, switches back and sends ⌘V (~3 s, tested). iPhone → Mac: ⌘C/⌘X copy on the iPhone (tested), but iOS won't let WDA read what other apps copied, so it reaches the Mac only through Universal Clipboard.
-- Keys: typing is batched while a send is in flight. ⌘ shortcuts are caught before the Mac menu bar (⌘H was hiding PhoneDeck). ⌘H Home, ⌘S app switcher, ⌘N Notification Center, ⇧⌘N Control Center, ⌘P lock/wake, ⌘↑/⌘↓ volume; other ⌘+letter goes to the iPhone. ⌘W/Q/M/,/` stay with the Mac.
-- Scroll wheel/trackpad → one swipe after you stop scrolling. Toolbar: Home, App Switcher, More (volume, Notification/Control Center, lock, paste, Re-sign).
+- Keys: typing is batched while a send is in flight. ⌘ shortcuts are caught before the Mac menu bar (⌘H was hiding PhoneDeck). ⌘H Home, ⌘S app switcher, ⌘N Notification Center, ⇧⌘N Control Center, ⌘P lock/wake; other ⌘+letter goes to the iPhone. ⌘W/Q/M/,/` stay with the Mac.
+- Scroll wheel/trackpad → one swipe after you stop scrolling. Toolbar: Home, App Switcher, More (Notification/Control Center, lock, paste, Re-sign).
 - Re-sign: More → "Re-sign WebDriverAgent…" rebuilds and signs. Also automatic: if the quick start fails without a known reason (e.g. the free 7-day signature expired), PhoneDeck re-signs once by itself.
 - Tested on the iPhone through PhoneDeck: typing "wifi", Delete, ⌘A + type (replaced), ⌘Z, ⌘S app switcher (needed a stepwise swipe from the very bottom edge), ⌘N, ⇧⌘N, scroll in Settings, ⌘↑/⌘↓ accepted (no error; not checked on screen).
 - Not tested by me: ⌘H by key (the toolbar Home works; my test tool doesn't send ⌘H), ⌘V/⌘C from the Mac keyboard (the tool won't touch the Mac clipboard; the underlying calls were tested directly), ⌘P lock (would leave the phone at its passcode), Re-sign (the tool can't open the More menu), Universal Clipboard.
@@ -238,7 +238,7 @@ PhoneDeck runs a small HTTP server on `127.0.0.1:7777` (local only) so any scrip
 | `POST /devices/{id}/tap` `{x, y}` | tap |
 | `POST /devices/{id}/swipe` `{x1, y1, x2, y2, ms}` | swipe |
 | `POST /devices/{id}/type` `{text}` | type text in the focused field |
-| `POST /devices/{id}/press` `{button}` | home / back / lock … (volume removed) |
+| `POST /devices/{id}/press` `{button}` | home / back / lock … |
 | `GET /devices/{id}/screenshot` | PNG |
 | `POST /devices/{id}/app/launch` `{bundleId or package}` | open an app |
 | `POST /devices/{id}/install` `{path}` | install `.apk` / `.app` |
