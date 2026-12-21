@@ -79,8 +79,6 @@ struct IOSWindowView: View {
             RailButton(title: "Home (⌘H)", label: "Home", symbol: "circle") { session.home() }
             RailButton(title: "App switcher (⌘S)", label: "Switcher", symbol: "square.stack") { session.appSwitcher() }
             RailDivider()
-            RailButton(title: "Volume up (⌘↑)", label: "Vol +", symbol: "speaker.plus") { session.volume(up: true) }
-            RailButton(title: "Volume down (⌘↓)", label: "Vol −", symbol: "speaker.minus") { session.volume(up: false) }
             RailButton(title: "Notification Center (⌘N)", label: "Notifications", symbol: "bell") { session.pullDown(controlCenter: false) }
             RailButton(title: "Control Center (⇧⌘N)", label: "Control", symbol: "switch.2") { session.pullDown(controlCenter: true) }
             RailButton(title: "Lock / wake (⌘P)", label: "Lock", symbol: "lock") { session.toggleLock() }
