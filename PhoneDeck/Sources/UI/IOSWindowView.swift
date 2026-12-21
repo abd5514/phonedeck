@@ -27,6 +27,10 @@ struct IOSWindowView: View {
         .onReceive(NotificationCenter.default.publisher(for: NSWindow.didResignKeyNotification)) { note in
             if let window, note.object as? NSWindow === window { session.syncPhoneClipboardOnLeave() }
         }
+        // Coming back to the window: new text copied on the Mac goes to the phone clipboard.
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { note in
+            if let window, note.object as? NSWindow === window { session.syncMacClipboardOnEnter() }
+        }
         .onChange(of: session.state) { _, state in
             if state == .streaming { session.notePhoneClipboard() }
         }

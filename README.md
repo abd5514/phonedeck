@@ -228,7 +228,8 @@ Both work the same way in PhoneDeck. The only difference is how you get the team
 The main window lists every device as a card. **View** opens a phone in its own window: the screen on the left, buttons on the right. Hover over a button to see what it does, or click **Labels** at the bottom of the bar (or right-click the bar) to show a name under every button. The choice applies to all phone windows.
 
 - **Mouse:** click to tap, drag to swipe, scroll to scroll. On Android, a right-click is Back.
-- **Keyboard:** typing goes to the phone. Copy on the Mac, then ⌘V on the phone window to paste.
+- **Keyboard:** typing goes to the phone. ⌘V in the phone window pastes the Mac clipboard straight into the focused field.
+- **Copy from the Mac:** on an iPhone, text you copy on the Mac goes onto the iPhone clipboard by itself when you come back to the phone window, so long-press → **Paste** on the phone works. Like copying the other way, the phone shows the PhoneDeck helper app for about a second, and only text copied on the Mac *since you opened the window* is sent. Images and files stay on the Mac.
 - **Copy from the phone:** text you copy on the phone goes to the Mac clipboard by itself when you leave the phone window (switch to another Mac app, then paste). ⌘C / ⌘X in the phone window, or the **Copy** button in the iPhone side bar, send it straight away. On an iPhone, PhoneDeck has to show its helper app for about a second each time it reads the clipboard (iOS only lets the app in front read it), and it needs the one-time **Paste from Other Apps** setting from step 9 of the iPhone setup. Only text copied on the phone *since you opened the window* is sent, so whatever you copied on the Mac stays until you copy something new on the phone.
 - **Drop files** on an Android window: an `.apk` installs, other files go to the phone's Download folder.
 

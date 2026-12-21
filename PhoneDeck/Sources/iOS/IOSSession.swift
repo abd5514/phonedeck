@@ -735,6 +735,9 @@ final class IOSSession: ObservableObject {
     /// only sends text copied on the phone *since then* (an old clipboard never replaces
     /// what you copied on the Mac).
     func notePhoneClipboard() {
+        // The Mac side starts from here too: only what's copied on the Mac from now on
+        // goes to the phone.
+        if lastMacChangeCount == nil { lastMacChangeCount = NSPasteboard.general.changeCount }
         guard lastPhoneClipboard == nil, !clipboardCheckRunning else { return }
         clipboardCheckRunning = true
         readPhoneClipboard("clipboard first look", afterCopy: false) { [weak self] text, ok in
@@ -762,6 +765,44 @@ final class IOSSession: ObservableObject {
             }
             copiedToMac(text)
         }
+    }
+
+    /// The Mac clipboard's change counter as last seen; nil until the stream starts.
+    private var lastMacChangeCount: Int?
+
+    /// Called when the iPhone window becomes the front window: text copied on the Mac
+    /// since the last look goes onto the iPhone clipboard, ready for long-press → Paste.
+    /// The phone shows WDA's app for about a second (iOS only lets the app in front set
+    /// the clipboard). Images and files stay on the Mac.
+    func syncMacClipboardOnEnter() {
+        guard state == .streaming, client != nil, let last = lastMacChangeCount else { return }
+        let pasteboard = NSPasteboard.general
+        guard pasteboard.changeCount != last else { return }
+        lastMacChangeCount = pasteboard.changeCount
+        guard let text = pasteboard.string(forType: .string), !text.isEmpty,
+              text != lastPhoneClipboard else { return }
+        let simulator = isSimulator, udid = self.udid
+        let wda = (try? WDAConfig.load())?.bundleID ?? "com.abd5514.WebDriverAgentRunner"
+        enqueue("copy to iPhone", limit: false) { [weak self] client in
+            if simulator {
+                try await Task.detached { try Self.simulatorCopy(text, udid: udid) }.value
+            } else {
+                let previous = try await client.activeApp()
+                try await client.activate(wda + ".xctrunner")
+                do { try await client.setPasteboard(text) } catch {
+                    if let previous { try? await client.activate(previous) }
+                    throw error
+                }
+                if let previous { try await client.activate(previous) }
+            }
+            await self?.copiedToPhone(text)
+        }
+    }
+
+    private func copiedToPhone(_ text: String) {
+        lastPhoneClipboard = text   // so leaving the window doesn't send it back
+        log("copied \(text.count) characters to the phone")
+        show("Mac clipboard copied to the iPhone (\(text.count) characters)", seconds: 2)
     }
 
     /// Reads the phone clipboard text in the input queue and hands it to `done` on the main
@@ -806,6 +847,7 @@ final class IOSSession: ObservableObject {
         lastPhoneClipboard = text
         NSPasteboard.general.clearContents()
         NSPasteboard.general.setString(text, forType: .string)
+        lastMacChangeCount = NSPasteboard.general.changeCount   // don't send it back to the phone
         log("copied \(text.count) characters to the Mac")
         show("Copied to the Mac (\(text.count) characters)", seconds: 2)
     }
