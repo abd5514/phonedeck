@@ -163,13 +163,13 @@ You can drag `PhoneDeck.app` to your Applications folder or the Dock. It still f
 You do this once, then every 7 days PhoneDeck re-signs by itself, because that's how long a free Apple ID's signature lasts.
 
 1. **Sign in to Xcode:** Xcode → Settings → **Accounts** → **+** → Apple ID. Xcode makes a free "Personal Team" for you.
-2. **Find your team ID:** in the same Accounts screen, select your Apple ID. The team is listed as "Your Name (Personal Team)". To see its 10-character ID, run:
+2. **Find your team ID:** first make sure you have a signing certificate: in the same Accounts screen, select your team → **Manage Certificates** → if no **Apple Development** certificate is listed, click **+** → **Apple Development**. Then run:
 
    ```bash
-   security find-identity -v -p codesigning
+   security find-certificate -c "Apple Development" -p | openssl x509 -noout -subject
    ```
 
-   The ID is in brackets after your name, like `Apple Development: you@example.com (AB12CD34EF)`. If nothing is listed yet, do step 5 first, then come back.
+   Your team ID is the 10-character code after `OU=`. Don't use the code in brackets after your name or email: it looks the same but isn't the team ID, and signing fails with it. If you have certificates from more than one team, the command shows only one of them; `O=` is the team's name, so check it's the team you want.
 3. **Make your config file:**
 
    ```bash
@@ -204,7 +204,7 @@ Both work the same way in PhoneDeck. The only difference is how you get the team
 | Signature lasts | **7 days** (PhoneDeck re-signs by itself) | **1 year** |
 | Devices | Up to 3 iPhones of your own | Up to 100 iPhones per device type, per year |
 | Bundle ids | Up to 10 new app ids per 7 days | No practical limit |
-| Team ID | `security find-identity` (step 2), or Xcode Accounts | [developer.apple.com/account](https://developer.apple.com/account) → **Membership details** → Team ID |
+| Team ID | The `OU=` code from step 2 | [developer.apple.com/account](https://developer.apple.com/account) → **Membership details** → Team ID |
 | Setup | Sign in to Xcode | Sign in to Xcode with the Apple ID that is in the program |
 
 **Using a paid developer account:**
